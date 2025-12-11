@@ -1,0 +1,153 @@
+server:
+  port: 8000
+spring:
+  config:
+    import: optional:file:.env.local[.properties]
+
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${DATABASE_NAME}
+    username: ${DATABASE_USER}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          time_zone: UTC
+
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_USER_NAME}
+    password: ${MAIL_PASSWORD}
+    transport: api #api | smtp
+    properties:
+      mail:
+        smtp:
+          from: ${MAIL_FROM}
+
+
+  #  flyway:
+  #    baseline-version: 1
+  #    baseline-on-migrate: true
+  #    locations: classpath:db/migration
+  #    enabled: true
+  #    user: ${DATABASE_USER}
+  #    password: ${DATABASE_PASSWORD}
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+
+  cache:
+    type: redis
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            redirect-uri: ${BASE_URI}/api/v1/auth/oauth2/callback/google
+            scope: openid, email, profile
+          facebook:
+            client-id: ${FACEBOOK_CLIENT_ID}
+            client-secret: ${FACEBOOK_CLIENT_SECRET}
+            redirect-uri: ${BASE_URI}/api/v1/auth/oauth2/callback/facebook
+            scope: email, public_profile
+
+  docker:
+    compose:
+      enabled: false
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  output:
+    ansi:
+      enabled: ALWAYS
+
+logging:
+  file:
+    name: logger.log
+  level:
+    root: info
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+cloudinary:
+  api:
+    key: ${CLOUDINARY_API_KEY}
+    secret: ${CLOUDINARY_API_SECRET}
+  cloud:
+    name: ${CLOUDINARY_CLOUD_NAME}
+
+
+tatum:
+  base:
+    url: ${TATUM_BASE_URL}
+  kms:
+    password: ${TATUM_KMS_PASSWORD}
+  api:
+    key: ${TATUM_API_KEY}
+  network: ${TATUM_NETWORK}
+  webhook:
+    url: ${TATUM_WEBHOOK_URL}
+
+
+payment:
+  cash_connect:
+    base-url: ${CASH_CONNECT_URL}
+    client-id: ${CASH_CONNECT_CLIENT_ID}
+    auth:
+      partner-code: ${CASH_CONNECT_AUTH_PARTNER_CODE}
+      username: ${CASH_CONNECT_AUTH_USERNAME}
+      password: ${CASH_CONNECT_AUTH_PASSWORD}
+    encryption:
+      password: ${CASH_CONNECT_ENCRYPTION_PASSWORD}
+      salt: ${CASH_CONNECT_ENCRYPTION_SALT}
+      iv: ${CASH_CONNECT_ENCRYPTION_IV}
+
+
+verification:
+  qoreid:
+    base-url: ${VERIFICATION_QOREID_BASE_URL}
+    client-id: ${VERIFICATION_QOREID_CLIENT_ID}
+    secret-key: ${VERIFICATION_QOREID_SECRET_KEY}
+
+
+zeptomail:
+  # Use the region ZeptoMail gave you: .com / .eu / .in etc.
+  base-url: https://api.zeptomail.com/v1.1
+  token: ${ZEPTOMAIL_TOKEN}           # set in Render env
+  from:
+    address: noreply@bayfiapp.com
+    name: Bayfi
+  # optional defaults
+  #  reply-to: support@siryoungtech.com
+  # if you want text fallbacks
+  include-text: true
+
+
+app:
+  superadmin:
+    email: ${APP_SUPERADMIN_EMAIL}
+    password: ${APP_SUPERADMIN_PASSWORD}
+
